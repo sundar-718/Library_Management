@@ -1,0 +1,36 @@
+create database libraryManagement
+
+use libraryManagement;
+
+create table books(book_id int,title varchar(50),author varchar(50),copy int);
+
+show tables
+
+insert into books values(1,'thirukkural','thiruvalluvar',50);
+
+select*from books
+select*from members
+
+create table members(member_id int,name varchar(50),email varchar(50),phone long);
+
+create table transactions(
+transaction_id int NOT NULL primary key auto_increment ,
+book_id int ,
+member_id int,
+issued_date timestamp,
+return_date timestamp,
+foreign key(book_id) references books(book_id),
+foreign key(member_id) references members(member_id)
+)
+
+alter table books
+add  primary key(book_id);
+
+alter table members
+add  primary key(member_id);
+
+drop table transactions
+
+select*from transactions
+
+delete from transactions where transaction_id=1;
